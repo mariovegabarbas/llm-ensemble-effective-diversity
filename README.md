@@ -17,7 +17,7 @@ obtained by resampling one model's own runs.
 > **The manuscript is in preparation.** Links to the published article and its
 > DOI are not yet available, and their absence is expected rather than a broken
 > reference. This repository is released so the analysis can be read and rerun
-> alongside the preprint.
+> alongside the preprint, [arXiv:2608.00285](https://arxiv.org/abs/2608.00285).
 
 ## The measure is the Vendi Score, and this is not a reimplementation of it
 
@@ -47,8 +47,9 @@ registered before any data were generated:
 
 > The registration was sealed on **21 July 2026**. The link above points to it.
 
-`docs/deviations_from_preregistration.md` records the departures adopted before
-any data were generated, and the reconciliation of the manuscript title with the
+`docs/deviations_from_preregistration.md` records the departures from the
+registered protocol, those adopted before any data were generated and those
+adopted after execution, and the reconciliation of the manuscript title with the
 registered one. `docs/validity_criteria.md` records the mechanical criteria that
 decide whether a formulation is degenerate; they were frozen in writing before
 being applied, blind to the dissent measure and to model identity.

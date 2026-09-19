@@ -2,7 +2,7 @@
 
 **Date:** 2026-07-22
 
-This document records the deviations from the sealed preregistration (osf.io/c5qk7) that were adopted for the execution of the study. **All decisions described below were made before any data from the model panel were generated.** The preregistration remains the record of the confirmatory commitment; these deviations are documented transparently and do not alter the hypotheses, the definition of the dissent index, or the analysis plan.
+This document records the deviations from the sealed preregistration (osf.io/c5qk7) that were adopted for the execution of the study. **Deviations 1 and 2 were adopted before any data from the model panel were generated; Deviation 3 was adopted after execution, with its criteria frozen in writing before they were applied.** The preregistration remains the record of the confirmatory commitment; these deviations are documented transparently and do not alter the hypotheses, the definition of the dissent index, or the analysis plan.
 
 ## Note on the manuscript title (identification, not a deviation)
 
@@ -20,7 +20,7 @@ The two titles name the same study. The hypothesis, the definition of the dissen
 
 ## Execution deviations
 
-Two deviations were adopted. Both arose from provider-level constraints discovered during a pre-execution verification of the panel and were resolved so as to preserve, as closely as possible, the equivalence of effective conditions across models that the study requires.
+Three deviations were adopted. The first two arose from provider-level constraints discovered during a pre-execution verification of the panel and were resolved so as to preserve, as closely as possible, the equivalence of effective conditions across models that the study requires; the third, a mechanical validity filter, was adopted after execution and carries its own rationale below.
 
 ## Deviation 1. The panel comprises 16 models rather than 17
 
@@ -62,9 +62,10 @@ Two deviations were adopted. Both arose from provider-level constraints discover
 
 ## Departures adopted after execution
 
-The two deviations above were adopted before any data were generated. The three items in this
-section were adopted afterwards, while the analysis was being carried out and the manuscript
-written, and are recorded separately for that reason.
+Deviations 1 and 2 above were adopted before any data were generated, and Deviation 3 after
+execution. The two items in this section were also adopted after execution, while the analysis
+was being carried out and the manuscript written, and are recorded separately because they
+concern the framing and attribution of the measure rather than the protocol.
 
 ## The provenance of the index (attribution, not method)
 
