@@ -42,11 +42,14 @@ abstract: >-
   License 2.0 for the analysis code (src/, figures/) and Creative Commons
   Attribution 4.0 for the published data and documentation (data/, docs/); see
   LICENSE and LICENSE-DATA in the repository. The vignette bank is not included
-  and is held in a separate restricted deposit, doi 10.5281/zenodo.21708455.
+  and is openly available under CC BY-NC 4.0 in a separate deposit, doi
+  10.5281/zenodo.25566115.
   Effect sizes for the fixed-effects analyses are classical eta squared, the sum
   of squares of the effect over the total sum of squares of the response; v1.0.2
   is the first version to compute them that way and earlier versions differ in
-  that denominator alone, not in any underlying analysis.
+  that denominator alone, not in any underlying analysis. v1.0.5 adds the output
+  of the variance partition, two post-hoc sensitivity analyses and a reduced
+  activity log of the run; the sixteen-model data and indices are unchanged.
   Preregistration: osf.io/c5qk7
 references:
   - type: article
@@ -62,7 +65,7 @@ references:
         value: "arXiv:2210.02410"
     notes: "The measure this repository analyses with; its reference implementation is a dependency, not vendored."
   - type: data
-    title: "Clinical vignette bank (restricted access)"
+    title: "Clinical vignette bank"
     year: 2026
-    doi: "10.5281/zenodo.21708455"
-    notes: "Not included in this repository; available on reasoned request."
+    doi: "10.5281/zenodo.25566115"
+    notes: "Not included in this repository; openly available on Zenodo under CC BY-NC 4.0."

@@ -60,7 +60,8 @@ Value translations:
 ## `data/indices/panel.csv` — the sixteen models
 
 `model` is the identifier as it appears in the other data files;
-`pinned_identifier` is the dated snapshot actually queried. `family`, `line`,
+`pinned_identifier` is the registered dated version, which the gateway's activity
+log also records for every call. The identifier sent is `model`. `family`, `line`,
 `scale_pair` and `scale_role` were derived from the panel configuration and are
 the grouping used by the exploratory analyses.
 
@@ -79,7 +80,7 @@ New file; there is no internal equivalent, since the formulations were held as
 | `finish_reason` | `responses[].finish` | provider finish reason |
 | `prompt_tokens` | `responses[].pt` | prompt tokens |
 | `completion_tokens` | `responses[].ct` | completion tokens |
-| `reasoning_tokens` | `responses[].rt` | reasoning tokens, zero throughout by design |
+| `reasoning_tokens` | `responses[].rt` | reasoning tokens; see `data/SCHEMA.md` for the calls in which they are not zero |
 | `text` | `responses[].content` | the formulation itself |
 
 ## What was deliberately not translated

@@ -78,9 +78,9 @@ left.annotate(f"panel mean {n_eff.mean():.2f}", xy=(n_eff.mean(), 0),
               color=OK["vermillion"], fontsize=9, fontweight="bold")
 left.axvline(BASELINE_N_EFF, color=OK["green"], lw=1.6, ls=":")
 left.annotate(f"single-model\nbaseline {BASELINE_N_EFF:.2f}", xy=(BASELINE_N_EFF, 0),
-              xytext=(BASELINE_N_EFF, left.get_ylim()[1] * 0.62), ha="center",
+              xytext=(BASELINE_N_EFF - 0.025, left.get_ylim()[1] * 0.62), ha="right",
               color=OK["green"], fontsize=8, fontweight="bold")
-left.annotate("N_eff = 1\n(total consensus)", xy=(1.0, 0),
+left.annotate("N_eff = 1\n(total\nconsensus)", xy=(1.0, 0),
               xytext=(1.02, left.get_ylim()[1] * 0.30), color=OK["ink"], fontsize=8)
 left.text(0.98, 1.02, "maximum possible N_eff = 16 (all voices independent)",
           transform=left.transAxes, ha="right", va="bottom", fontsize=7.5, color="#666666")

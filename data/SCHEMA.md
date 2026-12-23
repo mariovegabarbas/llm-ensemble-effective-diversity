@@ -1,10 +1,14 @@
 # Data schema
 
-Five files. Every field name is English and matches the names used in `src/`; the
+Eleven files. Every field name is English and matches the names used in `src/`; the
 correspondence with the study's internal artifacts is in
 [`docs/field_mapping.md`](../docs/field_mapping.md).
 
 The vignette bank itself is **not** included here. See the README.
+
+**Run date.** The calls to the models were made on 23 July 2026.
+The internal run directory is named `run_20260722` and the confirmatory seed is
+20260722; neither is the date of the run.
 
 ## `indices/ensemble_indices.csv`
 
@@ -62,11 +66,44 @@ The sixteen models. 16 rows.
 | Field | Type | Description |
 |---|---|---|
 | `model` | string | identifier as used in the other files |
-| `pinned_identifier` | string | dated snapshot actually queried |
+| `pinned_identifier` | string | registered dated version, which the gateway's activity log also records for every call; the identifier sent is `model` |
 | `family` | string | provider taxonomy |
 | `line` | string | finer taxonomy; the two Gemini generations and the two Gemma models are distinct lines |
 | `scale_pair` | string | name of the within-family scale pair, empty if none |
 | `scale_role` | string | `small` or `large` within that pair, empty if none |
+
+## `indices/sensitivity_13/`
+
+`ensemble_indices.csv` (450 rows) and `per_model_dissent.csv` (5,779 rows), with
+the same fields as the two files above, recomputed over the thirteen models that
+remain once MiniMax M3, Qwen 3.7 Plus and GLM 5.2 are removed. They are not a
+subset of the rows above: each contribution depends on the other voices of its
+run, so every value was computed again from the embeddings. Post-hoc; read by
+`src/sensitivity_analysis.py`.
+
+## `indices/sensitivity_reasoning/`
+
+The same two files (450 and 7,012 rows), recomputed over the sixteen models after
+treating as absent the 70 analysed voices whose call generated more than 100
+reasoning tokens. Post-hoc; read by the same script.
+
+## `indices/gateway_log.csv`
+
+The gateway's activity log for the run, reduced to one row per call. 7,200 rows.
+
+| Field | Type | Description |
+|---|---|---|
+| `vignette_id`, `run_id`, `model` | | as in the other files |
+| `logged_version` | string | model version recorded by the gateway |
+| `provider` | string | provider that served the call |
+| `completion_tokens` | integer | completion tokens |
+| `reasoning_tokens` | integer | reasoning tokens |
+| `finish_reason` | string | normalised finish reason; empty where the log has none, mostly calls that ended in error |
+
+The log carries no vignette or run. Each call was matched to its run by model,
+prompt, completion and reasoning tokens, which agree in all 7,200, and by time.
+In 18 cases two calls to the same model have identical tokens and fall within ten
+seconds of the same run, so their `provider` could be interchanged.
 
 ## `formulations/formulations.jsonl`
 
@@ -83,7 +120,7 @@ that is 16 models x 450 runs. Roughly 41 MB.
 | `finish_reason` | string | provider finish reason (`stop`, `length`, `error`) |
 | `prompt_tokens` | integer | prompt tokens |
 | `completion_tokens` | integer | completion tokens |
-| `reasoning_tokens` | integer | reasoning tokens; zero throughout, reasoning was disabled |
+| `reasoning_tokens` | integer | reasoning tokens as reported in the response. Reasoning was disabled in every request, but not every provider honoured it: 110 records exceed 100 tokens and 72 more have between 1 and 3 |
 | `text` | string | the formulation, in Spanish; empty for absent voices |
 
 Formulations excluded by the validity filter are included, carrying their status,
@@ -101,4 +138,4 @@ embeddings of the formulations. These are not included; they can be regenerated
 from `formulations.jsonl` with any embedding model, though the published index
 values correspond to that one.
 
-**The vignette bank.** Not included; see the README for the restricted deposit.
+**The vignette bank.** Not included; it is openly available in a separate deposit, see the README.

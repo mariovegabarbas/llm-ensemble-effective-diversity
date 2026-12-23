@@ -1,0 +1,194 @@
+{
+ "seed": 20260723,
+ "n_bootstrap": 2000,
+ "rq2_family": {
+  "within_line": 0.006855579348853336,
+  "between_line": 0.01460802545184207,
+  "ratio": 0.4693022593268311,
+  "ratio_ci95": [
+   0.4357054539310809,
+   0.5027796488764702
+  ],
+  "line_ranges": {
+   "deepseek": 0.006137245801612956,
+   "mistral": 0.011953398159111117,
+   "gemini": 0.006743139623284586,
+   "gemma": 0.002417010809146858,
+   "claude": 0.007027102351111161
+  },
+  "n_bootstrap": 2000
+ },
+ "rq3_scale": {
+  "claude-4.5": {
+   "small": "anthropic/claude-haiku-4.5",
+   "large": "anthropic/claude-sonnet-4.5",
+   "n_paired_runs": 450,
+   "mean_small": 0.09606261255933334,
+   "mean_large": 0.08903551020822222,
+   "paired_diff_large_minus_small": -0.00702710235111111,
+   "ci95": [
+    -0.008152231039472222,
+    -0.005848430096977777
+   ],
+   "direction": "S>L"
+  },
+  "deepseek-v4": {
+   "small": "deepseek/deepseek-v4-flash",
+   "large": "deepseek/deepseek-v4-pro",
+   "n_paired_runs": 442,
+   "mean_small": 0.08526065160927601,
+   "mean_large": 0.09132025335588236,
+   "paired_diff_large_minus_small": 0.0060596017466063344,
+   "ci95": [
+    0.004693853285520362,
+    0.007373469214264705
+   ],
+   "direction": "L>S"
+  },
+  "gemma-4": {
+   "small": "google/gemma-4-26b-a4b-it",
+   "large": "google/gemma-4-31b-it",
+   "n_paired_runs": 447,
+   "mean_small": 0.0825350260393736,
+   "mean_large": 0.0849842693720358,
+   "paired_diff_large_minus_small": 0.0024492433326621923,
+   "ci95": [
+    0.0015441203574496647,
+    0.0033094150665492162
+   ],
+   "direction": "L>S"
+  },
+  "mistral": {
+   "small": "mistralai/ministral-14b-2512",
+   "large": "mistralai/mistral-large-2512",
+   "n_paired_runs": 450,
+   "mean_small": 0.11833884888599999,
+   "mean_large": 0.10638545072688887,
+   "paired_diff_large_minus_small": -0.011953398159111112,
+   "ci95": [
+    -0.013363445973561112,
+    -0.010586052675005557
+   ],
+   "direction": "S>L"
+  }
+ },
+ "rq4_most_divergent": {
+  "n_runs": 450,
+  "counts": {
+   "mistralai/ministral-14b-2512": 158,
+   "meta-llama/llama-3.3-70b-instruct": 128,
+   "openai/gpt-4o": 90,
+   "x-ai/grok-4.3": 28,
+   "mistralai/mistral-large-2512": 23,
+   "minimax/minimax-m3": 7,
+   "deepseek/deepseek-v4-pro": 6,
+   "deepseek/deepseek-v4-flash": 3,
+   "z-ai/glm-5.2": 2,
+   "anthropic/claude-haiku-4.5": 2,
+   "qwen/qwen3.7-plus": 2,
+   "google/gemini-2.5-flash": 1
+  },
+  "share": {
+   "mistralai/ministral-14b-2512": 0.3511111111111111,
+   "meta-llama/llama-3.3-70b-instruct": 0.28444444444444444,
+   "openai/gpt-4o": 0.2,
+   "x-ai/grok-4.3": 0.06222222222222222,
+   "mistralai/mistral-large-2512": 0.051111111111111114,
+   "minimax/minimax-m3": 0.015555555555555555,
+   "deepseek/deepseek-v4-pro": 0.013333333333333334,
+   "deepseek/deepseek-v4-flash": 0.006666666666666667,
+   "z-ai/glm-5.2": 0.0044444444444444444,
+   "anthropic/claude-haiku-4.5": 0.0044444444444444444,
+   "qwen/qwen3.7-plus": 0.0044444444444444444,
+   "google/gemini-2.5-flash": 0.0022222222222222222
+  },
+  "ci95": {
+   "mistralai/ministral-14b-2512": [
+    139,
+    178
+   ],
+   "meta-llama/llama-3.3-70b-instruct": [
+    110,
+    147
+   ],
+   "openai/gpt-4o": [
+    74,
+    107
+   ],
+   "x-ai/grok-4.3": [
+    18,
+    38
+   ],
+   "mistralai/mistral-large-2512": [
+    14,
+    32
+   ],
+   "minimax/minimax-m3": [
+    2,
+    13
+   ],
+   "deepseek/deepseek-v4-pro": [
+    2,
+    11
+   ],
+   "deepseek/deepseek-v4-flash": [
+    0,
+    7
+   ],
+   "z-ai/glm-5.2": [
+    0,
+    5
+   ],
+   "anthropic/claude-haiku-4.5": [
+    0,
+    5
+   ],
+   "qwen/qwen3.7-plus": [
+    0,
+    5
+   ],
+   "google/gemini-2.5-flash": [
+    0,
+    3
+   ]
+  },
+  "never_most_divergent": [
+   "anthropic/claude-sonnet-4.5",
+   "google/gemini-3-flash-preview",
+   "google/gemma-4-26b-a4b-it",
+   "google/gemma-4-31b-it"
+  ],
+  "modal_by_vignette": {
+   "mistralai/ministral-14b-2512": 7,
+   "meta-llama/llama-3.3-70b-instruct": 6,
+   "openai/gpt-4o": 2
+  }
+ },
+ "rq5_variance": {
+  "point": {
+   "vpc_model": 0.47220145547145614,
+   "vpc_case": 0.1988930441295083,
+   "vpc_resid": 0.32890550039903554,
+   "ratio": 2.37414766081002
+  },
+  "ci95": {
+   "vpc_model": [
+    0.4569776931502552,
+    0.49272612985358355
+   ],
+   "vpc_case": [
+    0.17800731393849736,
+    0.22196606196319887
+   ],
+   "vpc_resid": [
+    0.31036650355160417,
+    0.3397893097034957
+   ],
+   "ratio": [
+    2.081220897902257,
+    2.7623239966382873
+   ]
+  },
+  "n_bootstrap": 200
+ }
+}

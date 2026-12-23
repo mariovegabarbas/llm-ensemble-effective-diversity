@@ -64,6 +64,7 @@ src/                  analysis code
   exploratory.py        RQ2 family, RQ3 scale, RQ4 most divergent voice, RQ5 variance partition
   framework_analysis.py declared-framework analysis (post-hoc)
   openness_analysis.py  dissent by interpretive-openness stratum (post-hoc)
+  sensitivity_analysis.py  two sensitivity analyses (post-hoc)
   export_data.py        builds data/ from the internal run directory (provenance, not reproduction)
   paths.py              every path, derived from the repository root
 data/                 published data, schema in data/SCHEMA.md
@@ -85,10 +86,14 @@ python3 src/exploratory.py           # RQ2-RQ5
 python3 src/framework_analysis.py    # post-hoc, declared framework
 python3 src/openness_analysis.py     # post-hoc, openness stratum
 python3 src/length_analysis.py       # post-hoc, formulation length
+python3 src/sensitivity_analysis.py  # post-hoc, both sensitivities; also slow
 python3 figures/make_figures.py      # after exploratory.py
 ```
 
-Results are written to `results/`. Every script reads only from `data/` and
+Results are written to `results/`, which is not versioned. The output of
+`src/exploratory.py`, with the variance partition intervals, and of
+`src/sensitivity_analysis.py` is kept in `docs/reference_results/` for comparison.
+Every script reads only from `data/` and
 resolves its paths relative to the repository root, so a fresh clone runs without
 editing anything. Set `CDI_DATA_ROOT` to read the data from elsewhere.
 
@@ -107,6 +112,23 @@ the formulations. Those embeddings are not published; `data/formulations/` holds
 the texts they were computed from, so they can be regenerated. `src/dissent.py`
 takes any embedding matrix and returns the same quantities.
 
+### What needs the embeddings and what does not
+
+| From this repository alone | Only after regenerating the embeddings |
+|---|---|
+| The confirmatory test and its sensitivity analysis | The per-run indices and `d_i` themselves |
+| RQ2 to RQ5, including the variance partition intervals | The single-model baseline (1.43, and 1.40 for thirteen models) |
+| The framework, openness and length analyses | The comparison with the 560 possible thirteen-model panels |
+| The two sensitivity analyses, from their published indices | The share of the largest eigenvalue |
+| The three figures | The variance components before the validity filter |
+
+The results of the earlier three-model exercise, quoted in the article, come from
+data that are not part of this repository.
+
+The baseline line in figure 1 is a constant in `figures/make_figures.py`, not a
+value the script recomputes. Embeddings regenerated through the provider are not
+guaranteed to be numerically identical to the originals.
+
 ## Licences
 
 | What | Licence |
@@ -116,20 +138,20 @@ takes any embedding matrix and returns the same quantities.
 
 The `vendi-score` dependency is MIT-licensed and is not vendored here.
 
-## The vignette bank is not included
+## The vignette bank is in a separate deposit
 
-The fifteen clinical vignettes are not part of this repository. They are held in
-a restricted deposit, a condition set by their clinical authorship, and are
-available on reasoned request:
+The fifteen clinical vignettes are not part of this repository. They are openly
+available in a separate Zenodo deposit under a CC BY-NC 4.0 licence:
 
-**<https://doi.org/10.5281/zenodo.21708455>**
+**<https://doi.org/10.5281/zenodo.25566115>**
 
-What is published instead is `data/indices/vignette_strata.csv`, the two design
-labels of each vignette, so that the stratified analyses can be reproduced
-without the clinical material. The formulations the models wrote **are**
+What this repository includes is `data/indices/vignette_strata.csv`, the two
+design labels of each vignette, so that the stratified analyses can be reproduced
+from this repository alone. The formulations the models wrote **are**
 published in full.
 
 ## Citing this work
 
-See [`CITATION.cff`](CITATION.cff). Until the article appears, cite the
+See [`CITATION.cff`](CITATION.cff). The archive is at
+<https://doi.org/10.5281/zenodo.21718657>, which covers every version. Until the article appears, cite the
 repository and the preregistration.
